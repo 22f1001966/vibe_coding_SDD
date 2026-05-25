@@ -13,7 +13,7 @@ from app.data import all_reports
 from app.models import Report, ReportStatus
 
 
-_SORTABLE_FIELDS = {"id", "title", "status", "owner", "amount", "created_at"}
+_SORTABLE_FIELDS = {"id", "title", "status", "owner", "amount", "rating_for_vibecoding", "created_at"}
 
 
 def query(

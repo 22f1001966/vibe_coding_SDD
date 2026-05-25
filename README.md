@@ -98,7 +98,7 @@ Call the same server started by `uvicorn app.main:app --reload --port 8000`.
 | `status`     | enum            | —            | One of `pending`, `approved`, `rejected`, `archived`. |
 | `date_from`  | datetime (ISO)  | —            | Lower bound on `created_at` (inclusive).         |
 | `date_to`    | datetime (ISO)  | —            | Upper bound on `created_at` (inclusive).         |
-| `sort`       | string          | `created_at` | One of `id`, `title`, `status`, `owner`, `amount`, `created_at`. |
+| `sort`       | string          | `created_at` | One of `id`, `title`, `status`, `owner`, `amount`, `rating_for_vibecoding`, `created_at`. |
 | `descending` | bool            | `true`       | Sort direction.                                  |
 | `offset`     | int (>=0)       | `0`          | Pagination offset.                               |
 | `limit`      | int (1..200)    | `20`         | Page size.                                       |
