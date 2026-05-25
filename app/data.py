@@ -53,6 +53,7 @@ def _generate_reports() -> list[Report]:
                 owner=owner,
                 owner_email=email,
                 amount=round(rng.uniform(100, 50_000), 2),
+                rating_for_vibecoding=rng.randrange(1, 6),
                 created_at=start + timedelta(hours=rng.randrange(0, 24 * 140)),
             )
         )

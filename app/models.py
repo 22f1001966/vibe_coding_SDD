@@ -24,6 +24,7 @@ class Report(BaseModel):
     owner: str
     owner_email: str  # INTERNAL ONLY — must never be exposed
     amount: float
+    rating_for_vibecoding: int
     created_at: datetime
 
 
@@ -35,6 +36,7 @@ class ReportPublic(BaseModel):
     status: ReportStatus
     owner: str
     amount: float
+    rating_for_vibecoding: int
     created_at: datetime
 
     @classmethod
@@ -45,6 +47,7 @@ class ReportPublic(BaseModel):
             status=r.status,
             owner=r.owner,
             amount=r.amount,
+            rating_for_vibecoding=r.rating_for_vibecoding,
             created_at=r.created_at,
         )
 
