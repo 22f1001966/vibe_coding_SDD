@@ -1,15 +1,27 @@
-"""FastAPI HTTP layer for the Reports app."""
+"""FastAPI HTTP layer for the Reports and TODO apps."""
 
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request  # type: ignore[import]
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 
 from app.models import ReportListResponse, ReportPublic, ReportStatus
 from app.reports import query
+from app.todo.api import router as todo_router
 
-app = FastAPI(title="SDD Workshop — Reports API", version="0.1.0")
+app = FastAPI(title="SDD Workshop — Reports + TODO API", version="0.1.0")
+app.include_router(todo_router)
+
+templates = Jinja2Templates(directory=str(Path(__file__).resolve().parent / "templates"))
+
+
+@app.get("/", response_class=HTMLResponse)
+def info_page(request: Request) -> HTMLResponse:
+    return templates.TemplateResponse("info.html", {"request": request})
 
 
 @app.get("/health")
@@ -51,3 +63,5 @@ def list_reports(
         offset=offset,
         limit=limit,
     )
+
+

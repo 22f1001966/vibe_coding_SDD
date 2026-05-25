@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDD Workshop — Info</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f3f4; margin: 0; padding: 2rem; color: #202124; }
+    main { max-width: 760px; margin: 0 auto; background: white; border-radius: 1rem; padding: 2rem; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    h1 { margin-top: 0; }
+    a { color: #1a73e8; text-decoration: none; }
+    p { line-height: 1.7; }
+    ul { list-style: disc inside; margin: 1rem 0; }
+    .section { margin-bottom: 1.5rem; }
+    .links a { display: inline-block; margin-right: 1rem; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SDD Workshop TODO App</h1>
+    <p>This project is a Python-first FastAPI application designed to support kanban-style TODO boards with server-side rendering.</p>
+
+    <div class="section">
+      <h2>Current features</h2>
+      <ul>
+        <li>FastAPI JSON API for reports and TODO data.</li>
+        <li>Jinja2 server-side rendered TODO board views.</li>
+        <li>In-memory seed data for fast prototyping.</li>
+        <li>Extensible architecture for future kanban and task-management features.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Useful links</h2>
+      <div class="links">
+        <a href="/todo">TODO boards</a>
+        <a href="/todo/boards">TODO API boards</a>
+        <a href="/reports">Reports API</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Next additions</h2>
+      <p>Use this page as the base for future features such as:</p>
+      <ul>
+        <li>task creation and editing UI</li>
+        <li>drag-and-drop kanban transitions</li>
+        <li>board filters and team assignment</li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO Kanban Boards</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 2rem; background: #f5f6fa; color: #202124; }
+    h1 { margin-bottom: 0.5rem; }
+    .board-list { list-style: none; padding: 0; margin: 1rem 0; }
+    .board-list li { background: white; margin: 0.75rem 0; border-radius: 0.5rem; padding: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .board-list a { text-decoration: none; color: #1a73e8; font-weight: 600; }
+    .board-list small { color: #5f6368; }
+  </style>
+</head>
+<body>
+  <h1>Kanban Boards</h1>
+  <p>Server-side rendered views powered by FastAPI and Jinja2.</p>
+  <ul class="board-list">
+    {% for board in boards %}
+      <li>
+        <a href="{{ request.url_for('todo_board', board_id=board.id) }}">{{ board.name }}</a>
+        <div><small>Team: {{ board.team }} · Columns: {{ board.columns | join(', ') }}</small></div>
+      </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

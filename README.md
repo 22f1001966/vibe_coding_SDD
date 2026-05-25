@@ -49,6 +49,47 @@ curl "http://localhost:8000/reports?limit=3" | python -m json.tool
 | ------ | ---------- | ------------------------------------------------------ |
 | GET    | `/health`  | Liveness probe — returns `{"status": "ok"}`.           |
 | GET    | `/reports` | Paginated list of reports with filtering and sorting.  |
+| GET    | `/todo/boards` | List available kanban boards.                        |
+| GET    | `/todo/boards/{board_id}` | Get a board definition.                  |
+| GET    | `/todo/boards/{board_id}/tasks` | List tasks for a board.              |
+| GET    | `/todo/tasks` | List tasks across boards with filters.               |
+| POST   | `/todo/tasks` | Create a new task.                                   |
+| PATCH  | `/todo/tasks/{task_id}` | Update a task.                              |
+| GET    | `/todo/kanban/{board_id}` | Return tasks grouped by kanban column.         |
+| GET    | `/` | Static info page with app and roadmap details. |
+
+## TODO App Scaffolding
+
+The new TODO app is scaffolded under `app/todo` with a kanban-first design:
+
+- `app/todo/models.py` — domain models for tasks, boards, and paginated responses.
+- `app/todo/data.py` — lightweight in-memory seed data for boards and tasks.
+- `app/todo/services.py` — business logic for listing, creating, and updating tasks.
+- `app/todo/api.py` — FastAPI router exposing task and board HTTP endpoints.
+
+The scaffold is designed to evolve into a full kanban board experience, with board columns, task status transitions, and a dedicated `/todo/kanban/{board_id}` endpoint for column-grouped views.
+
+### Server-side rendering
+
+The TODO app also includes Python-rendered HTML pages using FastAPI + Jinja2. No JavaScript build pipeline, no Vite, and no client-side framework is required.
+
+- `GET /` — app info and roadmap page.
+- `GET /todo` — list kanban boards.
+- `GET /todo/board/{board_id}` — render a board view with tasks grouped by column.
+
+### TODO app usage
+
+Call the same server started by `uvicorn app.main:app --reload --port 8000`.
+
+- `GET /`
+- `GET /todo`
+- `GET /todo/board/1`
+- `GET /todo/boards`
+- `GET /todo/boards/1/tasks`
+- `GET /todo/tasks`
+- `POST /todo/tasks`
+- `PATCH /todo/tasks/{id}`
+- `GET /todo/kanban/1`
 
 ### `GET /reports` query parameters
 

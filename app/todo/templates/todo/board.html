@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ board.name }} — Kanban View</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 2rem; background: #f5f6fa; color: #202124; }
+    a { color: #1a73e8; text-decoration: none; }
+    h1 { margin-bottom: 0.25rem; }
+    .meta { color: #5f6368; margin-bottom: 1.5rem; }
+    .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .column { background: white; border-radius: 0.75rem; padding: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .column h2 { font-size: 1rem; margin: 0 0 0.75rem; }
+    .card { border: 1px solid #e8eaed; border-radius: 0.5rem; padding: 0.75rem; margin-bottom: 0.75rem; }
+    .card strong { display: block; margin-bottom: 0.4rem; }
+    .card p { margin: 0.25rem 0; color: #3c4043; }
+    .card .info { color: #5f6368; font-size: 0.9rem; }
+    .empty { color: #5f6368; font-style: italic; }
+  </style>
+</head>
+<body>
+  <a href="{{ request.url_for('todo_index') }}">← Back to boards</a>
+  <h1>{{ board.name }}</h1>
+  <div class="meta">Team: {{ board.team }} · Columns: {{ board.columns | join(', ') }}</div>
+  <div class="kanban">
+    {% for column, tasks in columns.items() %}
+      <div class="column">
+        <h2>{{ column.replace('_', ' ').title() }} ({{ tasks | length }})</h2>
+        {% if tasks %}
+          {% for task in tasks %}
+            <div class="card">
+              <strong>{{ task.title }}</strong>
+              <p>{{ task.description }}</p>
+              <p class="info">Priority: {{ task.priority }} · Assigned: {{ task.assignee or 'Unassigned' }}</p>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="empty">No tasks in this column.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>
